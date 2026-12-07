@@ -73,7 +73,7 @@ Space back.
 | Button | What it does |
 |---|---|
 | **Legion R** | Opens and closes GoPilot (hold: Task View) |
-| **Legion L** | Opens the Xbox app (hold: Game Bar) |
+| **Legion L** | Opens the home app chosen in Windows settings, Xbox by default (hold: Game Bar) |
 | **LT / RT** | Switch tabs |
 | **▲ ▼** | Move between rows |
 | **◀ ▶** | Change the row's option (mode, refresh rate, vibration…) or move its bar (brightness, volume, watts…) |
@@ -147,7 +147,7 @@ updates and, at the very bottom, **Legion Space**.
 <details>
 <summary>Actions available for the buttons</summary>
 
-GoPilot · Game Bar · Xbox home · Task View · Desktop · Keyboard · Snipping · Screenshot · Record · Thermal mode ·
+GoPilot · Game Bar · Home app · Task View · Desktop · Keyboard · Snipping · Screenshot · Record · Thermal mode ·
 Ctrl+Alt+Del · Task Manager · Lossless · Overlay · Close game.
 The firmware's own combinations (Legion L + Y, X, A, B, LB) keep working.
 

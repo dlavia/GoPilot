@@ -71,7 +71,7 @@ con Legion Space de vuelta.
 | Botón | Qué hace |
 |---|---|
 | **Legion R** | Abre y cierra GoPilot (mantenido: vista de tareas) |
-| **Legion L** | Abre la app Xbox (mantenido: Game Bar) |
+| **Legion L** | Abre la app de inicio elegida en Ajustes de Windows, la de Xbox por defecto (mantenido: Game Bar) |
 | **LT / RT** | Cambian de pestaña |
 | **▲ ▼** | Pasan de una fila a otra |
 | **◀ ▶** | Cambian la opción de la fila (modo, refresco, vibración…) o mueven su barra (brillo, volumen, vatios…) |
@@ -145,7 +145,7 @@ perfiles, actualizaciones y, abajo del todo, **Legion Space**.
 <details>
 <summary>Acciones disponibles para los botones</summary>
 
-GoPilot · Game Bar · Inicio de Xbox · Vista de tareas · Escritorio · Teclado · Recortes · Captura · Grabar ·
+GoPilot · Game Bar · App de inicio · Vista de tareas · Escritorio · Teclado · Recortes · Captura · Grabar ·
 Modo térmico · Ctrl+Alt+Supr · Administrador de tareas · Lossless · Overlay · Cerrar juego.
 Las combinaciones del propio firmware (Legion L + Y, X, A, B, LB) siguen funcionando.
 
