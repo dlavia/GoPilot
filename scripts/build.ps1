@@ -45,7 +45,13 @@ $msbuild = &"${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.
     "-p:AppxPackageDir=$dist\widget\\"
 if ($LASTEXITCODE) { throw 'Fallo al compilar el widget' }
 
-Copy-Item ([IO.Path]::ChangeExtension($pfx, '.cer')) (Join-Path $dist 'GoSPanel.cer')
+# El .cer viaja junto al .pfx, pero puede faltar si el .pfx se copió sin él: se saca del .pfx.
+$cer = [IO.Path]::ChangeExtension($pfx, '.cer')
+if (-not (Test-Path $cer)) {
+    $cert = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($pfx, 'gospanel')
+    [IO.File]::WriteAllBytes($cer, $cert.Export('Cert'))
+}
+Copy-Item $cer (Join-Path $dist 'GoSPanel.cer')
 'Instalar GoPilot.cmd', 'install.ps1', 'install-service.ps1', 'update-service.ps1', 'install-widget.ps1', 'install-widget-user.ps1', 'run-as-desktop-user.ps1', 'finish-install-user.ps1', 'uninstall.ps1' |
     ForEach-Object { Copy-Item (Join-Path $PSScriptRoot $_) $dist }
 Write-Host "Listo: $dist"
