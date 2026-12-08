@@ -206,12 +206,10 @@ internal static class AutoTdp
 
     private static async Task ApplyWattsAsync(int spl)
     {
-        // Ráfagas y picos como en Manual automático, pero sin pasar del máximo elegido: es un tope de consumo real
-        // (con ×1,25 / ×1,5 encima, un máximo de 25 W gastaba 31–38 W)
-        int max;
-        lock (Lock) max = _max;
-        var sppt = Math.Min(Math.Min(32, max), Math.Max(spl, (int)Math.Round(spl * 1.25)));
-        var fppt = Math.Min(Math.Min(41, max), Math.Max(spl, (int)Math.Round(spl * 1.5)));
+        // Ráfagas y picos como en Manual automático: el máximo de AutoTDP limita el consumo sostenido (SPL), no los
+        // picos. sPPT y fPPT suben por encima hasta la envolvente del firmware (32 / 41 W), como al mover el límite a mano.
+        var sppt = Math.Min(32, Math.Max(spl, (int)Math.Round(spl * 1.25)));
+        var fppt = Math.Min(41, Math.Max(spl, (int)Math.Round(spl * 1.5)));
         await Program.CallServiceAsync("tdp.set", new JsonObject { ["spl"] = spl, ["sppt"] = sppt, ["fppt"] = fppt });
         lock (Lock) _watts = spl;
     }
