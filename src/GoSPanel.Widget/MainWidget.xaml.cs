@@ -56,7 +56,7 @@ namespace GoSPanel.Widget
 
         public MainWidget()
         {
-            Theme.Apply(Theme.Simple);   // un solo tema (el del menú de Legion L); ya no se elige
+            Theme.Apply(Theme.Simple);   // un solo tema, el de Scarlett; ya no se elige
             // Sonidos propios (más altos): los de XAML quedan apagados para no oírlos dos veces.
             ElementSoundPlayer.State = ElementSoundPlayerState.Off;
             Sounds.Enabled = Pref("sounds", true);
@@ -68,7 +68,6 @@ namespace GoSPanel.Widget
             EventHandler onTheme = (s, e) => ApplyThemeShapes();
             Theme.Changed += onTheme;
             Unloaded += (s, e) => Theme.Changed -= onTheme;
-            AccentColors.Attach(Dispatcher);
             ApplyInterfacePrefs();
             _panels = new[] { HomePanel, PowerPanel, DisplayPanel, DevicePanel, ProfilesPanel };
             _tabs = new[] { TabHome, TabPower, TabDisplay, TabDevice, TabProfiles };
@@ -93,8 +92,8 @@ namespace GoSPanel.Widget
             {
                 ApplyThemeShapes();
                 InitUpdates();
-                TabsBar.SizeChanged += (_, __) => LayoutTabs(false);
-                LayoutTabs(false);
+                TabsBar.SizeChanged += (_, __) => LayoutTabs();
+                LayoutTabs();
                 Window.Current.CoreWindow.KeyDown += OnCoreWindowKeyDown;
                 FocusManager.GotFocus += OnAnyGotFocus;
                 _timer.Start();
@@ -180,7 +179,7 @@ namespace GoSPanel.Widget
             RootScale.ScaleY = ContentScale;
             LayoutRoot.Width = e.NewSize.Width / ContentScale;
             LayoutRoot.Height = e.NewSize.Height / ContentScale;
-            if (_tabs != null) LayoutTabs(false);
+            if (_tabs != null) LayoutTabs();
         }
 
         protected override void OnNavigatedTo(NavigationEventArgs e)
@@ -348,7 +347,7 @@ namespace GoSPanel.Widget
             var direction = index > _tab ? 1 : -1;
             _tab = index;
             UpdateTabVisuals();
-            LayoutTabs(_animate);
+            LayoutTabs();
 
             // Si había una transición en curso, se termina al instante.
             if (_slide != null) { _slide.SkipToFill(); _slide = null; }
@@ -399,43 +398,15 @@ namespace GoSPanel.Widget
         {
             for (var i = 0; i < _tabs.Length; i++)
             {
-                var content = (StackPanel)_tabs[i].Content;
                 var selected = i == _tab;
-                // Como la app de Xbox: solo iconos; la elegida, en blanco, con el contorno blanco (TabPill) y el icono
-                // en grueso. El nombre no se ve (sigue en AutomationProperties.Name para el lector de pantalla).
-                PaintTabIcon((Grid)content.Children[0], selected);
-                content.Children[1].Visibility = Visibility.Collapsed;
+                // Como la barra de Scarlett: solo texto; la sección activa en blanco y el resto en gris.
+                if (_tabs[i].Content is TextBlock text)
+                {
+                    text.Foreground = Brush(selected ? "TextBrush" : "MutedBrush");
+                    text.FontWeight = selected ? Windows.UI.Text.FontWeights.Bold : Windows.UI.Text.FontWeights.SemiBold;
+                }
             }
         }
-
-        // Iconos de pestaña con versión rellena oficial en Segoe Fluent Icons (Home → HomeSolid, Settings → SettingsSolid)
-        private static readonly Dictionary<string, string> SolidTabGlyphs = new Dictionary<string, string>
-        {
-            ["\uE80F"] = "\uEA8A",
-            ["\uE713"] = "\uF8B0",
-        };
-
-        /// <summary>
-        /// Icono de una pestaña: la elegida, en blanco y en grueso. Si Segoe Fluent Icons tiene la versión rellena se usa
-        /// esa; si no (Rendimiento, Pantalla, Mando), se engrosa el trazo con dos copias desplazadas medio píxel.
-        /// </summary>
-        private void PaintTabIcon(Grid icon, bool selected)
-        {
-            var layers = icon.Children.OfType<TextBlock>().ToArray();
-            var main = layers[0];
-            if (main.Tag == null) main.Tag = main.Text;   // el glifo normal, para volver a él
-            var regular = (string)main.Tag;
-            var hasSolid = SolidTabGlyphs.TryGetValue(regular, out var solid);
-            main.Text = selected && hasSolid ? solid : regular;
-            var brush = Brush(selected ? "TextBrush" : "MutedBrush");
-            foreach (var layer in layers)
-            {
-                layer.Foreground = brush;
-                if (layer != main) layer.Visibility = selected && !hasSolid ? Visibility.Visible : Visibility.Collapsed;
-            }
-        }
-
-        private Storyboard _pillSlide;
 
         private double AvailableTabsWidth()
         {
@@ -444,39 +415,16 @@ namespace GoSPanel.Widget
         }
 
         /// <summary>
-        /// Las pestañas (solo icono) se reparten todo el ancho a partes iguales y el contorno blanco, un círculo centrado
-        /// en el icono, se desliza a la elegida. El ancho sale del widget, no de la barra: la barra se ensancha si sus pestañas no caben y se
-        /// quedaría con el ancho viejo al encoger el widget. Los valores finales se ponen como valores propios y la
-        /// animación solo los recorre; al terminar se para, para que un cambio de tamaño posterior no quede tapado.
+        /// Las pestañas de texto se reparten todo el ancho a partes iguales. El ancho sale del widget, no de la barra:
+        /// la barra se ensancha si sus pestañas no caben y se quedaría con el ancho viejo al encoger el widget.
         /// </summary>
-        private void LayoutTabs(bool animate)
+        private void LayoutTabs()
         {
             var available = AvailableTabsWidth() - TabsBar.Padding.Left - TabsBar.Padding.Right
                             - TabsBar.ColumnSpacing * (_tabs.Length - 1);
             if (available <= 0) return;
-            if (_pillSlide != null) { _pillSlide.Stop(); _pillSlide = null; }
             var width = Math.Floor(available / _tabs.Length);
-            // Contorno circular centrado en el icono de la elegida (ancho = alto)
-            var size = TabHome.ActualHeight > 0 ? TabHome.ActualHeight : 40;
-            var pillX = _tab * (width + TabsBar.ColumnSpacing) + Math.Max(0, (width - size) / 2);
-            var fromX = TabPillTransform.X;
             foreach (var tab in _tabs) tab.Width = width;
-            TabPill.Height = size;
-            TabPill.Width = size;
-            TabPill.CornerRadius = new CornerRadius(size / 2);
-            TabPillTransform.X = pillX;
-            if (!animate || fromX == pillX) return;
-
-            var sb = new Storyboard();
-            AddSpline(sb, TabPillTransform, "X", fromX, pillX);
-            sb.Completed += (s, e) =>
-            {
-                if (_pillSlide != sb) return;
-                sb.Stop();
-                _pillSlide = null;
-            };
-            _pillSlide = sb;
-            sb.Begin();
         }
 
         private void OnPanelHostSizeChanged(object sender, SizeChangedEventArgs e)
@@ -870,7 +818,7 @@ namespace GoSPanel.Widget
         }
 
         private void OnFanCurveOpenClick(object sender, RoutedEventArgs e) =>
-            OpenSub("Curva del ventilador", "Rendimiento", FanCurveTile.FocusTarget, null, FanCurvePage);
+            OpenSub("Curva del ventilador", "Potencia", FanCurveTile.FocusTarget, null, FanCurvePage);
 
         private void OnFanPresetPicked(object sender, int index)
         {
@@ -921,28 +869,17 @@ namespace GoSPanel.Widget
 
         private void ApplyProfileChip()
         {
-            if (Theme.IsContrast)
-            {
-                ProfileChip.Background = Brush(_profileOnGlobal ? "Panel3Brush" : "AccentBrush");
-                ConnectionText.Foreground = _profileOnGlobal ? Brush("MutedBrush") : new SolidColorBrush(Theme.OnAccent);
-            }
-            else
-            {
-                ProfileChip.Background = new SolidColorBrush(Windows.UI.Colors.Transparent);
-                ConnectionText.Foreground = Brush(_profileOnGlobal ? "MutedBrush" : "AccentBrush");
-            }
+            // La etiqueta está oculta; se mantiene coherente con el acento blanco por si vuelve a mostrarse.
+            ProfileChip.Background = _profileOnGlobal ? new SolidColorBrush(Windows.UI.Colors.Transparent) : Brush("AccentBrush");
+            ConnectionText.Foreground = _profileOnGlobal ? Brush("MutedBrush") : new SolidColorBrush(Theme.OnAccent);
         }
 
-        /// <summary>Lo que cambia de forma entre temas: barra de pestañas, resalte de la activa y etiqueta del perfil.</summary>
+        /// <summary>Lo que cambia de forma con el tema: barra de pestañas, resalte de la activa y etiqueta del perfil.</summary>
         private void ApplyThemeShapes()
         {
-            // Pestañas iguales en los dos temas: contorno blanco redondeado alrededor de la elegida.
+            // Barra de pestañas de Scarlett: fondo transparente, sin píldora; el texto activo va en blanco.
             TabsBar.Background = new SolidColorBrush(Windows.UI.Colors.Transparent);
             TabsBar.BorderThickness = new Thickness(0);
-            TabPill.Background = new SolidColorBrush(Windows.UI.Color.FromArgb(0x1F, 0xFF, 0xFF, 0xFF));
-            TabPill.BorderBrush = new SolidColorBrush(Windows.UI.Colors.White);
-            TabPill.BorderThickness = new Thickness(1.5);
-            TabPill.CornerRadius = new CornerRadius(18);
             var sounds = Sounds.Enabled;
             SoundsTile.IsOn = sounds;
             SoundsTile.State = sounds ? "Activados" : "Desactivados";
@@ -1186,7 +1123,7 @@ namespace GoSPanel.Widget
         }
 
         private void OnOverlayOpenClick(object sender, RoutedEventArgs e) =>
-            OpenSub("Overlay en juegos", "Rendimiento", OverlayOpenTile.FocusTarget, null, OverlayPage);
+            OpenSub("Overlay en juegos", "Potencia", OverlayOpenTile.FocusTarget, null, OverlayPage);
 
         private void OnOverlayContentPicked(object sender, int index)
         {
@@ -2283,7 +2220,7 @@ namespace GoSPanel.Widget
 
         private void OnTdpAdvancedClick(object sender, RoutedEventArgs e)
         {
-            OpenSub("Avanzado", "Rendimiento", (Control)TdpAdvancedTile.FocusTarget, null, TdpAdvancedBody);
+            OpenSub("Avanzado", "Potencia", (Control)TdpAdvancedTile.FocusTarget, null, TdpAdvancedBody);
         }
 
         private void OnTdpAutoClick(object sender, RoutedEventArgs e)

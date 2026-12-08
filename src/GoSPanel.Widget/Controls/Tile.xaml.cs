@@ -506,8 +506,8 @@ namespace GoSPanel.Widget.Controls
                 // Cajas (Modo): la tarjeta no cambia ni lleva aro; el foco se ve en la caja elegida (PaintChoices)
                 Root.UseSystemFocusVisuals = !_boxes;
                 Root.Background = Brush("Panel2Brush");   // con foco solo cambia el borde, no el fondo
-                Root.BorderBrush = new SolidColorBrush(Windows.UI.Colors.Transparent);
-                Root.BorderThickness = new Thickness(0);
+                Root.BorderBrush = Brush("LineBrush");
+                Root.BorderThickness = new Thickness(1);
                 IconText.Foreground = _warning ? accent : Brush(focused ? "TextBrush" : "IconBrush");
                 TitleText.Foreground = Brush(focused ? "TextBrush" : "RowTextBrush");
                 SubText.Foreground = Brush(_warning ? "WarnBrush" : "MutedBrush");

@@ -7,11 +7,11 @@
 
     <!-- Baldosa del diseño de una sola página (design/perfil-modo-baldosas.html): cabecera de altura fija y, debajo,
          sus opciones cuando se amplía. El fondo y el tinte los lleva el marco; el botón solo recibe el foco. -->
-    <Border x:Name="Frame" CornerRadius="12" BorderThickness="1">
+    <Border x:Name="Frame" CornerRadius="10" BorderThickness="1">
         <Grid>
         <!-- Arte del juego (baldosa Perfil): su fondo oscurecido detrás de la cabecera -->
-        <Border x:Name="ArtLayer" VerticalAlignment="Top" Height="78" CornerRadius="11" Visibility="Collapsed">
-            <Border CornerRadius="11">
+        <Border x:Name="ArtLayer" VerticalAlignment="Top" Height="78" CornerRadius="9" Visibility="Collapsed">
+            <Border CornerRadius="9">
                 <Border.Background>
                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                         <GradientStop Color="#40000000" Offset="0" />
@@ -21,9 +21,9 @@
             </Border>
         </Border>
         <!-- Nivel (Brillo, Volumen): el fondo de la cabecera se rellena hasta el valor -->
-        <Border x:Name="LevelFill" HorizontalAlignment="Left" VerticalAlignment="Top" Height="78" CornerRadius="11" Width="0" Visibility="Collapsed" />
+        <Border x:Name="LevelFill" HorizontalAlignment="Left" VerticalAlignment="Top" Height="78" CornerRadius="9" Width="0" Visibility="Collapsed" />
         <!-- Mantener A: la cabecera se va llenando de color de izquierda a derecha; al llenarse se abren las opciones -->
-        <Border x:Name="HoldFill" VerticalAlignment="Top" Height="78" CornerRadius="11" Opacity="0" RenderTransformOrigin="0,0.5">
+        <Border x:Name="HoldFill" VerticalAlignment="Top" Height="78" CornerRadius="9" Opacity="0" RenderTransformOrigin="0,0.5">
             <Border.RenderTransform>
                 <ScaleTransform x:Name="HoldFillScale" ScaleX="0" />
             </Border.RenderTransform>

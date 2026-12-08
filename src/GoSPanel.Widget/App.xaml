@@ -4,30 +4,34 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     RequestedTheme="Dark">
     <Application.Resources>
-        <!-- Paleta (igual que design/widget-preview.html) -->
-        <Color x:Key="AccentColor">#FFFF2B45</Color>
+        <!-- Paleta Scarlett: casi negro con un leve matiz azulado, superficies #161818 y acento blanco.
+             La acción principal es una pastilla blanca con texto oscuro; el resto de acciones, gris con borde. -->
+        <Color x:Key="AccentColor">#FFFFFFFF</Color>
         <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
-        <SolidColorBrush x:Key="AccentSoftBrush" Color="#38FF2B45" />
-        <!-- Acento más claro (AccentLight2 de Windows): icono de la pestaña activa, que destaque sobre el fondo oscuro -->
-        <SolidColorBrush x:Key="AccentLightBrush" Color="#FFFF7A8A" />
-        <!-- Sobre el fondo de Game Bar (el widget no pinta fondo propio). Como en los widgets de Xbox, las tarjetas
-             y los controles son MÁS OSCUROS que el fondo y llevan un borde fino claro para destacar. -->
-        <SolidColorBrush x:Key="PageBrush" Color="#00000000" />
-        <SolidColorBrush x:Key="PanelBrush" Color="#1F000000" />
-        <SolidColorBrush x:Key="Panel2Brush" Color="#66000000" />
-        <!-- Fila con el foco (menú de Legion L): más clara, con aro blanco -->
-        <SolidColorBrush x:Key="RowFocusBrush" Color="#E6585858" />
+        <SolidColorBrush x:Key="AccentSoftBrush" Color="#1FFFFFFF" />
+        <!-- Acento claro: en Scarlett todo lo activo es blanco -->
+        <SolidColorBrush x:Key="AccentLightBrush" Color="#FFFFFFFF" />
+        <!-- El widget pinta su propio fondo, como la ventana de Scarlett: degradado de #202428 arriba a #0C1010 abajo. -->
+        <LinearGradientBrush x:Key="PageBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FF202428" Offset="0" />
+            <GradientStop Color="#FF141818" Offset="0.45" />
+            <GradientStop Color="#FF0C1010" Offset="1" />
+        </LinearGradientBrush>
+        <SolidColorBrush x:Key="PanelBrush" Color="#0FFFFFFF" />
+        <SolidColorBrush x:Key="Panel2Brush" Color="#FF161818" />
+        <!-- Fila con el foco: un poco más clara, con aro blanco -->
+        <SolidColorBrush x:Key="RowFocusBrush" Color="#FF2A2E2E" />
         <!-- Nombre de las filas sin foco: algo apagado; con foco, blanco -->
-        <SolidColorBrush x:Key="RowTextBrush" Color="#FFC4C4C8" />
+        <SolidColorBrush x:Key="RowTextBrush" Color="#FFE6E7E7" />
         <SolidColorBrush x:Key="Panel3Brush" Color="#1FFFFFFF" />
         <!-- Pie («dock»): más oscuro que las filas para que la pastilla del perfil no se confunda con ellas -->
-        <SolidColorBrush x:Key="DockBrush" Color="#73000000" />
-        <SolidColorBrush x:Key="LineBrush" Color="#2EFFFFFF" />
-        <SolidColorBrush x:Key="TrackBrush" Color="#33FFFFFF" />
-        <SolidColorBrush x:Key="TextBrush" Color="#FFF3F3F5" />
-        <SolidColorBrush x:Key="MutedBrush" Color="#FF9B9BA5" />
-        <SolidColorBrush x:Key="IconBrush" Color="#FFC9C9D1" />
-        <SolidColorBrush x:Key="OkBrush" Color="#FF3DDC84" />
+        <SolidColorBrush x:Key="DockBrush" Color="#FF0C1010" />
+        <SolidColorBrush x:Key="LineBrush" Color="#1AFFFFFF" />
+        <SolidColorBrush x:Key="TrackBrush" Color="#26FFFFFF" />
+        <SolidColorBrush x:Key="TextBrush" Color="#FFF7F7F7" />
+        <SolidColorBrush x:Key="MutedBrush" Color="#FF9A9DA0" />
+        <SolidColorBrush x:Key="IconBrush" Color="#FFD6D8D8" />
+        <SolidColorBrush x:Key="OkBrush" Color="#FF4ADE80" />
         <SolidColorBrush x:Key="WarnBrush" Color="#FFFFB020" />
 
         <!-- Acento también para los controles del sistema (sliders, combos, foco) -->
@@ -95,12 +99,26 @@
                 </Setter.Value>
             </Setter>
         </Style>
-        <SolidColorBrush x:Key="ComboBoxBackground" Color="#4D000000" />
-        <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#2EFFFFFF" />
+        <SolidColorBrush x:Key="ComboBoxBackground" Color="#FF161818" />
+        <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#1AFFFFFF" />
 
         <!-- Iconos oficiales de Windows 11 / Xbox: Segoe Fluent Icons (viene con Windows, no se empaqueta); en
              Windows 10 sin ella, Segoe MDL2 Assets, que comparte casi todos los códigos. -->
         <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+        <!-- Como Scarlett: Display para títulos y Text para el cuerpo. -->
+        <FontFamily x:Key="DisplayFont">Segoe UI Variable Display, Segoe UI Variable Text, Segoe UI</FontFamily>
+
+        <!-- Pestañas por texto (Scarlett): activa en blanco; el resto, gris. El peso y el color los pone el código. -->
+        <Style x:Key="TabText" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="TextWrapping" Value="NoWrap" />
+        </Style>
 
         <Style x:Key="SectionStyle" TargetType="Border">
             <Setter Property="Background" Value="{StaticResource PanelBrush}" />
@@ -195,7 +213,7 @@
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="BorderBrush" Value="Transparent" />
             <Setter Property="Padding" Value="0" />
-            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="CornerRadius" Value="10" />
             <Setter Property="HorizontalAlignment" Value="Stretch" />
             <Setter Property="VerticalAlignment" Value="Stretch" />
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -236,8 +254,8 @@
                                 </VisualStateGroup>
                             </VisualStateManager.VisualStateGroups>
                             <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="14" />
-                            <Border x:Name="Hover" Background="#0FFFFFFF" CornerRadius="14" Opacity="0" />
+                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" />
+                            <Border x:Name="Hover" Background="#0FFFFFFF" CornerRadius="10" Opacity="0" />
                             <ContentPresenter Padding="{TemplateBinding Padding}"
                                               HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                               VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
@@ -247,12 +265,12 @@
             </Setter>
         </Style>
 
-        <!-- Título de grupo («RENDIMIENTO», «AMD RADEON»…) entre filas -->
+        <!-- Título de grupo («Procesador y ventilador», «AMD Radeon»…): sentence case, sin mayúsculas espaciadas -->
         <Style x:Key="GroupTitle" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="10.5" />
-            <Setter Property="FontWeight" Value="Bold" />
-            <Setter Property="CharacterSpacing" Value="80" />
-            <Setter Property="Foreground" Value="#66F5F5F7" />
+            <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
             <Setter Property="Margin" Value="6,12,6,0" />
         </Style>
 
@@ -270,6 +288,7 @@
 
         <Style x:Key="ApplyButton" TargetType="Button" BasedOn="{StaticResource FlatButton}">
             <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+            <Setter Property="Foreground" Value="#FF101214" />
             <Setter Property="Height" Value="36" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="FontSize" Value="13" />

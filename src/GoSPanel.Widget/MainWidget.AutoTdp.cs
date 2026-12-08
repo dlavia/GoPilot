@@ -61,7 +61,9 @@ namespace GoSPanel.Widget
             {
                 var selected = (int)button.Tag == _autoTarget;
                 button.Background = Brush(selected ? "AccentBrush" : "Panel3Brush");
-                ((TextBlock)button.Content).Foreground = selected && Theme.IsContrast ? new Windows.UI.Xaml.Media.SolidColorBrush(Theme.OnAccent) : Brush("TextBrush");
+                ((TextBlock)button.Content).Foreground = selected
+                    ? new Windows.UI.Xaml.Media.SolidColorBrush(Theme.OnAccent)
+                    : Brush("TextBrush");
             }
 
             if (!AutoMinSlider.IsFocusEngaged && !AutoMaxSlider.IsFocusEngaged && _autoSaveTimer?.IsEnabled != true)
