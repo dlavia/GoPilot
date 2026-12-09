@@ -6,7 +6,7 @@
 
 [**Descargar**](https://github.com/dlavia/GoPilot/releases/latest) · [Instalación](#instalación) · [Funciones](#funciones) · [English](README.en.md)
 
-<img src="docs/img/pestanas.gif" width="340" alt="GoPilot en Xbox Game Bar: cambio entre las pestañas Inicio, Potencia, Pantalla, Equipo y Ajustes">
+<img src="docs/img/pestanas.gif" width="340" alt="GoPilot en Xbox Game Bar: cambio entre las pestañas Inicio, Potencia, Pantalla, Mando y Sistema">
 
 </div>
 
@@ -16,20 +16,19 @@ luces, botones Legion y perfiles por juego, sin salir del juego.
 ## Por qué GoPilot
 
 - **Al momento y sin salir del juego.** Legion R lo abre encima del juego; LT y RT cambian de pestaña.
-- **Pensado para el mando.** El mismo estilo que el menú de Legion L: filas grandes, foco blanco, ◀ ▶ para cambiar
-  opciones y barras, y subpáginas que se abren con A y se cierran con B.
+- **Pensado para el mando.** Filas grandes, foco claro, ← → para cambiar opciones y barras, y subpáginas que se abren
+  con A y se cierran con B.
 - **Datos reales.** En modo Manual ves al momento el **consumo real en vatios** de la consola.
 - **Un perfil por juego, solo.** Cada juego nuevo recibe su perfil y lo que ajustas jugando se queda en él.
 - **Modo Manual como la Steam Deck.** Un único límite de potencia; ráfagas y picos se ajustan solos.
 - **Luces que reaccionan al sonido.** Los sticks se iluminan con los disparos y explosiones del juego.
-- **Parte de Windows y Xbox.** Usa el **color de acento de Windows**, los **sonidos de la app Xbox** y el sitio del
-  fabricante en Game Bar.
+- **Parte de Windows y Xbox.** Usa los **sonidos de la app Xbox** y el sitio del fabricante en Game Bar.
 - **Se actualiza solo y se desinstala limpio.** Sin telemetría y sin dejar rastro.
 
 ## Capturas
 
-> Las capturas son del diseño anterior. El nuevo (estilo del menú de Legion L) se puede ver en
-> [`design/widget-gamebar-completo.html`](design/widget-gamebar-completo.html).
+> Las capturas muestran versiones anteriores de la interfaz. El diseño actual usa un aspecto oscuro propio, con
+> pestañas por texto (Inicio · Potencia · Pantalla · Mando · Sistema).
 
 <table>
   <tr>
@@ -38,8 +37,8 @@ luces, botones Legion y perfiles por juego, sin salir del juego.
     <td align="center"><img src="docs/img/pantalla.png" width="240" alt="Pestaña Pantalla"><br><sub><b>Pantalla</b> · resolución, Hz y AMD</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/img/equipo-avanzado.png" width="240" alt="Pestaña Equipo"><br><sub><b>Equipo</b> · mando, luces y giroscopio</sub></td>
-    <td align="center"><img src="docs/img/ajustes.png" width="240" alt="Pestaña Ajustes"><br><sub><b>Ajustes</b> · tema, overlay y botones</sub></td>
+    <td align="center"><img src="docs/img/equipo-avanzado.png" width="240" alt="Pestaña Mando"><br><sub><b>Mando</b> · mando, luces y giroscopio</sub></td>
+    <td align="center"><img src="docs/img/ajustes.png" width="240" alt="Pestaña Sistema"><br><sub><b>Sistema</b> · perfiles, ajustes y actualizaciones</sub></td>
     <td align="center"><img src="docs/img/editar-baldosas.gif" width="240" alt="Editar baldosas"><br><sub><b>Editar baldosas</b> · a tu gusto</sub></td>
   </tr>
 </table>
@@ -52,7 +51,7 @@ luces, botones Legion y perfiles por juego, sin salir del juego.
 2. Doble clic en **`Instalar GoPilot.cmd`** y acepta el permiso de administrador.
 3. Pulsa **Legion R**. ¡Listo!
 
-> Windows avisa porque el instalador viene de internet: «Windows protegió tu PC» › **Más información** ›
+> Windows avisa porque el instalador viene de internet: «Windows protegió tu PC» → **Más información** →
 > **Ejecutar de todas formas**. Con Smart App Control activado no se puede instalar.
 
 Al instalarlo, GoPilot **sustituye a Legion Space** (lo desactiva, no lo borra). Puedes volver a activarlo en
@@ -73,8 +72,8 @@ con Legion Space de vuelta.
 | **Legion R** | Abre y cierra GoPilot (mantenido: vista de tareas) |
 | **Legion L** | Abre la app de inicio elegida en Ajustes de Windows, la de Xbox por defecto (mantenido: Game Bar) |
 | **LT / RT** | Cambian de pestaña |
-| **▲ ▼** | Pasan de una fila a otra |
-| **◀ ▶** | Cambian la opción de la fila (modo, refresco, vibración…) o mueven su barra (brillo, volumen, vatios…) |
+| **↑ ↓** | Pasan de una fila a otra |
+| **← →** | Cambian la opción de la fila (modo, refresco, vibración…) o mueven su barra (brillo, volumen, vatios…) |
 | **A** | Activa un interruptor, abre una subpágina o ejecuta una acción (en las filas con opciones no hace nada) |
 | **B** | Vuelve de una subpágina |
 
@@ -90,7 +89,7 @@ También se puede usar con la pantalla táctil (tocando las opciones directament
 El juego abierto y el perfil aplicado, el aviso de versión nueva, **brillo**, **volumen**, **modo** y **cerrar juego**
 (pulsando A dos veces).
 
-### Rendimiento
+### Potencia
 
 Los modos de Lenovo con sus **vatios reales**, que cambian si la consola está enchufada o con batería:
 
@@ -102,8 +101,9 @@ Los modos de Lenovo con sus **vatios reales**, que cambian si la consola está e
 
 - **Manual, como la Steam Deck:** eliges un límite (5–30 W) y ves al momento lo que consume. En la subpágina
   «Avanzado» puedes ajustar a mano las ráfagas (sPPT) y los picos (fPPT).
-- **Auto (AutoTDP):** eliges los FPS que quieres y GoPilot ajusta los vatios solo, entre el mínimo y el máximo que
-  marques, y puede limitar los FPS con Radeon Chill.
+- **Auto (AutoTDP):** eliges los FPS que quieres y GoPilot ajusta el límite sostenido (SPL) solo, entre el mínimo y
+  el máximo que marques. Las ráfagas y picos siguen disponibles hasta la envolvente del firmware (como en Manual) y
+  puede limitar los FPS con Radeon Chill.
 - **CPU Boost**, **ventilador al máximo** y **curva del ventilador** (subpágina, con preajustes y las diez barras).
 - **Juego:** límite de FPS (Radeon Chill, con mínimo y máximo), **Lossless Scaling** y el **overlay propio**
   (subpágina: en juegos o siempre, qué muestra y en qué esquina).
@@ -176,10 +176,10 @@ igual que Legion Space.
 
 ```
 Widget de Game Bar (UWP, sandbox)               src/GoSPanel.Widget
-      │  AppService «GoSPanel.Bridge»
+      ↕  AppService «GoSPanel.Bridge»
 Agente de la sesión del usuario (.NET 8)        src/GoSPanel.Bridge
-      │  pantalla, audio, mando (HID), AMD ADLX, perfiles, botones Legion, overlay, Lossless
-      │  tubería con nombre \\.\pipe\GoSPanel (JSON por líneas)
+      ↕  pantalla, audio, mando (HID), AMD ADLX, perfiles, botones Legion, overlay, Lossless
+      ↕  tubería con nombre \\.\pipe\GoSPanel (JSON por líneas)
 Servicio de Windows (.NET 8, SYSTEM)            src/GoSPanel.Service
          WMI de Lenovo (TDP, modos, ventilador, carga), FPS por ETW, consumo RAPL, táctil, Legion Space,
          actualizaciones y desinstalación

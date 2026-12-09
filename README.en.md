@@ -6,7 +6,7 @@
 
 [**Download**](https://github.com/dlavia/GoPilot/releases/latest) · [Installation](#installation) · [Features](#features) · [Español](README.md)
 
-<img src="docs/img/pestanas.gif" width="340" alt="GoPilot in Xbox Game Bar: switching between the Home, Power, Display, Device and Settings tabs">
+<img src="docs/img/pestanas.gif" width="340" alt="GoPilot in Xbox Game Bar: switching between the Home, Power, Display, Controller and System tabs">
 
 </div>
 
@@ -18,20 +18,19 @@ lights, Legion buttons and per-game profiles, without leaving your game.
 ## Why GoPilot
 
 - **Instant, on top of your game.** Legion R opens it over the game; LT and RT switch tabs.
-- **Made for the controller.** Same style as the Legion L menu: big rows, white focus, ◀ ▶ to change options and
-  bars, and sub-pages you open with A and close with B.
+- **Made for the controller.** Big rows, clear focus, ← → to change options and bars, and sub-pages you open with A
+  and close with B.
 - **Real numbers.** In Manual mode you see the console's **real power draw in watts** right away.
 - **One profile per game, automatically.** Every new game gets its own profile and what you tweak while playing stays there.
 - **Steam Deck-style Manual mode.** A single power limit; bursts and peaks adjust themselves.
 - **Lights that react to sound.** The sticks light up with the game's gunshots and explosions.
-- **Part of Windows and Xbox.** It uses the **Windows accent colour**, the **Xbox app's sounds** and the manufacturer's
-  slot in Game Bar.
+- **Part of Windows and Xbox.** It uses the **Xbox app's sounds** and the manufacturer's slot in Game Bar.
 - **Updates itself and uninstalls cleanly.** No telemetry, no leftovers.
 
 ## Screenshots
 
-> These screenshots show the previous design. The new one (Legion L menu style) is in
-> [`design/widget-gamebar-completo.html`](design/widget-gamebar-completo.html).
+> These screenshots show older versions of the UI. The current design uses its own dark look with text tabs
+> (Home · Power · Display · Controller · System).
 
 <table>
   <tr>
@@ -40,8 +39,8 @@ lights, Legion buttons and per-game profiles, without leaving your game.
     <td align="center"><img src="docs/img/pantalla.png" width="240" alt="Display tab"><br><sub><b>Display</b> · resolution, Hz and AMD</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/img/equipo-avanzado.png" width="240" alt="Device tab"><br><sub><b>Device</b> · controller, lights and gyro</sub></td>
-    <td align="center"><img src="docs/img/ajustes.png" width="240" alt="Settings tab"><br><sub><b>Settings</b> · theme, overlay and buttons</sub></td>
+    <td align="center"><img src="docs/img/equipo-avanzado.png" width="240" alt="Controller tab"><br><sub><b>Controller</b> · controller, lights and gyro</sub></td>
+    <td align="center"><img src="docs/img/ajustes.png" width="240" alt="System tab"><br><sub><b>System</b> · profiles, settings and updates</sub></td>
     <td align="center"><img src="docs/img/editar-baldosas.gif" width="240" alt="Editing tiles"><br><sub><b>Edit tiles</b> · your way</sub></td>
   </tr>
 </table>
@@ -54,7 +53,7 @@ lights, Legion buttons and per-game profiles, without leaving your game.
 2. Double-click **`Instalar GoPilot.cmd`** and accept the administrator prompt.
 3. Press **Legion R**. Done!
 
-> Windows warns because the installer comes from the internet: "Windows protected your PC" › **More info** ›
+> Windows warns because the installer comes from the internet: "Windows protected your PC" → **More info** →
 > **Run anyway**. It can't be installed with Smart App Control turned on.
 
 When installed, GoPilot **replaces Legion Space** (it disables it, it doesn't delete it). You can turn it back on in
@@ -75,8 +74,8 @@ Space back.
 | **Legion R** | Opens and closes GoPilot (hold: Task View) |
 | **Legion L** | Opens the home app chosen in Windows settings, Xbox by default (hold: Game Bar) |
 | **LT / RT** | Switch tabs |
-| **▲ ▼** | Move between rows |
-| **◀ ▶** | Change the row's option (mode, refresh rate, vibration…) or move its bar (brightness, volume, watts…) |
+| **↑ ↓** | Move between rows |
+| **← →** | Change the row's option (mode, refresh rate, vibration…) or move its bar (brightness, volume, watts…) |
 | **A** | Toggle a switch, open a sub-page or run an action (does nothing on option rows) |
 | **B** | Go back from a sub-page |
 
@@ -92,7 +91,7 @@ It also works with the touch screen (tap the options directly).
 The game in front and the applied profile, the new-version notice, **brightness**, **volume**, **mode** and **close
 game** (press A twice).
 
-### Performance
+### Power
 
 Lenovo's modes with their **real watts**, which change depending on whether the console is plugged in or on battery:
 
@@ -104,8 +103,9 @@ Lenovo's modes with their **real watts**, which change depending on whether the 
 
 - **Manual, Steam Deck style:** pick a limit (5–30 W) and see right away what it draws. In the "Advanced" sub-page
   you can set bursts (sPPT) and peaks (fPPT) by hand.
-- **Auto (AutoTDP):** pick the FPS you want and GoPilot adjusts the watts itself, between the minimum and maximum you
-  set, and can cap FPS with Radeon Chill.
+- **Auto (AutoTDP):** pick the FPS you want and GoPilot adjusts the sustained limit (SPL) itself, between the minimum
+  and maximum you set. Bursts and peaks still go up to the firmware envelope (like in Manual), and it can cap FPS with
+  Radeon Chill.
 - **CPU Boost**, **max fan** and **fan curve** (sub-page with presets and the ten bars).
 - **Game:** FPS limit (Radeon Chill, with minimum and maximum), **Lossless Scaling** and the **built-in overlay**
   (sub-page: in games or always, what it shows and in which corner).
@@ -140,16 +140,16 @@ updates and, at the very bottom, **Legion Space**.
 
 ### Legion buttons and overlay
 
-- In Controller › Legion buttons, every press and long press of **Legion L and R** can be changed, and "Advanced shortcuts" adds Legion + button
-  combinations.
-- **Its own overlay** on top of the game with FPS, temperature and battery, in the corner you like.
+- In Controller › Legion buttons: each press and long-press of **Legion L and R** can be changed, and "Advanced
+  shortcuts" adds Legion + button combos.
+- **Built-in overlay** on top of the game with FPS, temperature and battery, in the corner you want.
 
 <details>
 <summary>Actions available for the buttons</summary>
 
-GoPilot · Game Bar · Home app · Task View · Desktop · Keyboard · Snipping · Screenshot · Record · Thermal mode ·
-Ctrl+Alt+Del · Task Manager · Lossless · Overlay · Close game.
-The firmware's own combinations (Legion L + Y, X, A, B, LB) keep working.
+GoPilot · Game Bar · Home app · Task View · Desktop · Keyboard · Snipping · Screenshot · Record ·
+Thermal mode · Ctrl+Alt+Del · Task Manager · Lossless · Overlay · Close game.
+The firmware's own combos (Legion L + Y, X, A, B, LB) keep working.
 
 </details>
 
@@ -157,16 +157,17 @@ The firmware's own combinations (Legion L + Y, X, A, B, LB) keep working.
 
 ## FAQ
 
-**Can it damage the console?** No. It only uses values within the limits Lenovo's firmware itself allows, just like
+**Can it damage the console?** No. It only uses values within the limits the Lenovo firmware itself allows, the same as
 Legion Space.
 
-**Does it send data?** No. The only thing it does online is check for a new version, and that can be turned off.
+**Does it send any data?** No. The only thing it does over the internet is check for a new version, and that can be
+turned off.
 
-**Does it work on other handhelds?** It is built for the Legion Go S. On other devices many features won't be there.
+**Does it work on other handhelds?** It's made for the Legion Go S. Many features won't be there on other devices.
 
-**Do I lose Legion Space?** No: it's only disabled. Re-enabling it or uninstalling GoPilot brings it back as it was.
+**Do I lose Legion Space?** No: it's only disabled. Turning it back on, or uninstalling GoPilot, brings it back as it was.
 
-> Personal project, not affiliated with Lenovo, AMD or Microsoft. Tested on a Legion Go S Z1 Extreme (83N6) with
+> Personal project, not affiliated with Lenovo, AMD or Microsoft. Tested on a Legion Go S Z1 Extreme (83N6) running
 > Windows 11.
 
 ---
@@ -177,37 +178,37 @@ Legion Space.
 ### Architecture
 
 ```
-Game Bar widget (UWP, sandbox)                  src/GoSPanel.Widget
-      │  AppService "GoSPanel.Bridge"
-User-session agent (.NET 8)                     src/GoSPanel.Bridge
-      │  display, audio, controller (HID), AMD ADLX, profiles, Legion buttons, overlay, Lossless
-      │  named pipe \\.\pipe\GoSPanel (line-delimited JSON)
-Windows service (.NET 8, SYSTEM)                src/GoSPanel.Service
-         Lenovo WMI (TDP, modes, fan, charging), FPS via ETW, RAPL power, touch, Legion Space,
+Game Bar widget (UWP, sandbox)                   src/GoSPanel.Widget
+      ↕  AppService "GoSPanel.Bridge"
+User-session agent (.NET 8)                      src/GoSPanel.Bridge
+      ↕  display, audio, controller (HID), AMD ADLX, profiles, Legion buttons, overlay, Lossless
+      ↕  named pipe \\.\pipe\GoSPanel (JSON lines)
+Windows service (.NET 8, SYSTEM)                 src/GoSPanel.Service
+         Lenovo WMI (TDP, modes, fan, charge limit), FPS via ETW, RAPL power draw, touch, Legion Space,
          updates and uninstall
 ```
 
-The widget can't touch hardware from its sandbox: everything goes through the agent and the service, which only
-exposes specific commands. Protocol: `{"cmd":"tdp.set","args":{"spl":15,"sppt":18,"fppt":20}}` → `{"ok":true,"data":{...}}`.
+The widget can't touch hardware from the sandbox: everything goes through the agent and the service, which only expose
+specific commands. Protocol: `{"cmd":"tdp.set","args":{"spl":15,"sppt":18,"fppt":20}}` → `{"ok":true,"data":{...}}`.
 
-### Build and publish
+### Build and release
 
 Requirements: Visual Studio 2022 with UWP, .NET 8 SDK and Windows SDK 10.0.26100.
 
 ```powershell
 .\scripts\build.ps1                                   # service + widget into dist\
-.\scripts\release.ps1 -Notes "- Change 1`n- Change 2"     # builds and publishes the Release with latest.json
+.\scripts\release.ps1 -Notes "- New thing 1`n- New thing 2"   # builds and publishes the Release with latest.json
 ```
 
-The first build creates a development certificate in `certs\` (not committed).
+The first build creates a dev certificate in `certs\` (not committed).
 
 </details>
 
 ## Credits
 
-Controller and BIOS protocol worked out from the Linux driver **hid-lenovo-go-s** (Derek J. Clark), **lenovo-wmi** in
-the Linux kernel, **HHD / Handheld Daemon** and Legion Space's controller configuration library (only the protocol is
-reimplemented; no Lenovo code is included). **AMD ADLX**, **Xbox Game Bar Widget SDK**, **PresentMon** and
+Controller and BIOS protocol figured out from the Linux **hid-lenovo-go-s** driver (Derek J. Clark), the Linux
+**lenovo-wmi** kernel driver, **HHD / Handheld Daemon** and Legion Space's controller config library (only the
+protocol is reimplemented; no Lenovo code is included). **AMD ADLX**, **Xbox Game Bar Widget SDK**, **PresentMon** and
 **Phosphor Icons**.
 
-License: [MIT](LICENSE).
+[MIT](LICENSE) license.
