@@ -27,9 +27,6 @@ luces, botones Legion y perfiles por juego, sin salir del juego.
 
 ## Capturas
 
-> Las capturas muestran versiones anteriores de la interfaz. El diseño actual usa un aspecto oscuro propio, con
-> pestañas por texto (Inicio · Potencia · Pantalla · Mando · Sistema).
-
 <table>
   <tr>
     <td align="center"><img src="docs/img/inicio.png" width="240" alt="Pestaña Inicio"><br><sub><b>Inicio</b> · baldosas rápidas</sub></td>
@@ -39,7 +36,6 @@ luces, botones Legion y perfiles por juego, sin salir del juego.
   <tr>
     <td align="center"><img src="docs/img/equipo-avanzado.png" width="240" alt="Pestaña Mando"><br><sub><b>Mando</b> · mando, luces y giroscopio</sub></td>
     <td align="center"><img src="docs/img/ajustes.png" width="240" alt="Pestaña Sistema"><br><sub><b>Sistema</b> · perfiles, ajustes y actualizaciones</sub></td>
-    <td align="center"><img src="docs/img/editar-baldosas.gif" width="240" alt="Editar baldosas"><br><sub><b>Editar baldosas</b> · a tu gusto</sub></td>
   </tr>
 </table>
 

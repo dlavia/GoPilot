@@ -29,9 +29,6 @@ lights, Legion buttons and per-game profiles, without leaving your game.
 
 ## Screenshots
 
-> These screenshots show older versions of the UI. The current design uses its own dark look with text tabs
-> (Home · Power · Display · Controller · System).
-
 <table>
   <tr>
     <td align="center"><img src="docs/img/inicio.png" width="240" alt="Home tab"><br><sub><b>Home</b> · quick tiles</sub></td>
@@ -41,7 +38,6 @@ lights, Legion buttons and per-game profiles, without leaving your game.
   <tr>
     <td align="center"><img src="docs/img/equipo-avanzado.png" width="240" alt="Controller tab"><br><sub><b>Controller</b> · controller, lights and gyro</sub></td>
     <td align="center"><img src="docs/img/ajustes.png" width="240" alt="System tab"><br><sub><b>System</b> · profiles, settings and updates</sub></td>
-    <td align="center"><img src="docs/img/editar-baldosas.gif" width="240" alt="Editing tiles"><br><sub><b>Edit tiles</b> · your way</sub></td>
   </tr>
 </table>
 
